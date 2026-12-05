@@ -3,7 +3,8 @@ set -e
 
 # Install deps to run the API in a seperate venv to isolate different components
 conda create --name api-env -y python=3.10 pip
-$HOME/.conda/envs/api-env/bin/pip install fastapi==0.109.2 uvicorn[standard]==0.27.0.post1 python-multipart==0.0.7 langchain==0.0.335 langchain-community==0.0.19 openai==1.55.3 httpx==0.27.2 unstructured[all-docs]==0.17.2 sentence-transformers==2.7.0 llama-index==0.9.44 dataclass-wizard==0.22.3 pymilvus==2.3.1 opencv-python==4.8.0.76 hf_transfer==0.1.5 text_generation==0.6.1 transformers==4.50.0 nltk==3.8.1 torch==2.5.0 
+# llama-index 0.9.44 imports pkg_resources, which setuptools 82 removed.
+$HOME/.conda/envs/api-env/bin/pip install "setuptools<82" fastapi==0.109.2 uvicorn[standard]==0.27.0.post1 python-multipart==0.0.7 langchain==0.0.335 langchain-community==0.0.19 openai==1.55.3 httpx==0.27.2 unstructured[all-docs]==0.17.2 sentence-transformers==2.7.0 llama-index==0.9.44 dataclass-wizard==0.22.3 pymilvus==2.3.1 opencv-python==4.8.0.76 hf_transfer==0.1.5 text_generation==0.6.1 transformers==4.50.0 nltk==3.8.1 torch==2.5.0
 
 # Install deps to run the UI in a seperate venv to isolate different components
 conda create --name ui-env -y python=3.10 pip
